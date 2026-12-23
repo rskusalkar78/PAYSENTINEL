@@ -54,6 +54,29 @@ BINARY_AND_ENCODED_COLS = (
 
 ALL_FEATURE_COLS = CONTINUOUS_FEATURE_COLS + BINARY_AND_ENCODED_COLS
 
+PRE_TRANSACTION_FEATURE_COLS = (
+    "step",
+    "amount",
+    "oldbalanceOrg",
+    "oldbalanceDest",
+    "amount_to_balance_ratio",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER",
+)
+
+POST_TRANSACTION_ONLY_COLS = (
+    "newbalanceOrig",
+    "newbalanceDest",
+    "balance_change_orig",
+    "balance_change_dest",
+    "is_zero_balance_orig",
+)
+
+POST_TRANSACTION_FEATURE_COLS = ALL_FEATURE_COLS
+
 
 def load_paysim_data(data_path: Path | str) -> pd.DataFrame:
     """Load the raw PaySim CSV using compact dtypes to minimize memory footprint."""
