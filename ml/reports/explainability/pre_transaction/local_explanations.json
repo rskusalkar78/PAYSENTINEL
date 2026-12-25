@@ -1,0 +1,876 @@
+[
+  {
+    "group": "true_positive",
+    "example_rank": 1,
+    "test_index": 1059973,
+    "true_label": 1,
+    "predicted_label": 1,
+    "predicted_probability": 0.999998,
+    "reconstructed_probability": 0.999998,
+    "prob_reconstruction_error": 3e-08,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": 12.143801,
+    "final_margin_log_odds": 13.283243,
+    "top_risk_increasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 6.14348,
+        "scaled_value": -0.13961,
+        "original_value": 0.9959
+      },
+      {
+        "feature": "amount",
+        "shap_value": 3.31583,
+        "scaled_value": 3.08785,
+        "original_value": 2040209.7348
+      },
+      {
+        "feature": "step",
+        "shap_value": 1.2635,
+        "scaled_value": -0.87383,
+        "original_value": 119.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -0.70018,
+        "scaled_value": 2.97927,
+        "original_value": 11240378.8317
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 6.14348,
+        "scaled_value": -0.13961,
+        "original_value": 0.9959
+      },
+      {
+        "feature": "amount",
+        "shap_value": 3.31583,
+        "scaled_value": 3.08785,
+        "original_value": 2040209.7348
+      },
+      {
+        "feature": "step",
+        "shap_value": 1.2635,
+        "scaled_value": -0.87383,
+        "original_value": 119.0
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 1.23723,
+        "scaled_value": 0.41781,
+        "original_value": 2040209.7896
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -0.70018,
+        "scaled_value": 2.97927,
+        "original_value": 11240378.8317
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": 0.42717,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 0.16712,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.15249,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.13705,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 0.00011,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "true_positive",
+    "example_rank": 2,
+    "test_index": 6362562,
+    "true_label": 1,
+    "predicted_label": 1,
+    "predicted_probability": 0.999998,
+    "reconstructed_probability": 0.999998,
+    "prob_reconstruction_error": 6e-08,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": 11.940991,
+    "final_margin_log_odds": 13.080434,
+    "top_risk_increasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 5.42531,
+        "scaled_value": -0.13961,
+        "original_value": 0.9959
+      },
+      {
+        "feature": "amount",
+        "shap_value": 3.11079,
+        "scaled_value": 12.57869,
+        "original_value": 7758036.6171
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.47366,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.82159,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 5.42531,
+        "scaled_value": -0.13961,
+        "original_value": 0.9959
+      },
+      {
+        "feature": "amount",
+        "shap_value": 3.11079,
+        "scaled_value": 12.57869,
+        "original_value": 7758036.6171
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.47366,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 0.99389,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.82159,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 0.79758,
+        "scaled_value": 2.39794,
+        "original_value": 7758036.8289
+      },
+      {
+        "feature": "step",
+        "shap_value": 0.66246,
+        "scaled_value": 3.48256,
+        "original_value": 739.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.16035,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.13838,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 0.00014,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "false_positive",
+    "example_rank": 1,
+    "test_index": 6144110,
+    "true_label": 0,
+    "predicted_label": 1,
+    "predicted_probability": 0.999973,
+    "reconstructed_probability": 0.999973,
+    "prob_reconstruction_error": 4e-08,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": 9.388224,
+    "final_margin_log_odds": 10.527666,
+    "top_risk_increasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 6.16818,
+        "scaled_value": -0.13961,
+        "original_value": 0.9732
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.7278,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 0.91592,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.9445,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 6.16818,
+        "scaled_value": -0.13961,
+        "original_value": 0.9732
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.7278,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.9445,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 0.91592,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": 0.86227,
+        "scaled_value": 0.79067,
+        "original_value": 656256.7892
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 0.18975,
+        "scaled_value": -0.0569,
+        "original_value": 669431.0052
+      },
+      {
+        "feature": "step",
+        "shap_value": 0.16982,
+        "scaled_value": 2.11943,
+        "original_value": 545.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.16096,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.13787,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 0.00014,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "false_positive",
+    "example_rank": 2,
+    "test_index": 6268009,
+    "true_label": 0,
+    "predicted_label": 1,
+    "predicted_probability": 0.99997,
+    "reconstructed_probability": 0.99997,
+    "prob_reconstruction_error": 2e-08,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": 9.274167,
+    "final_margin_log_odds": 10.41361,
+    "top_risk_increasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 5.90037,
+        "scaled_value": -0.13961,
+        "original_value": 0.9883
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 2.21016,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.41838,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "amount",
+        "shap_value": -1.03966,
+        "scaled_value": -0.18557,
+        "original_value": 68110.0295
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.75026,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": 5.90037,
+        "scaled_value": -0.13961,
+        "original_value": 0.9883
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 2.21016,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": 1.41838,
+        "scaled_value": -0.32331,
+        "original_value": 0.0446
+      },
+      {
+        "feature": "amount",
+        "shap_value": -1.03966,
+        "scaled_value": -0.18557,
+        "original_value": 68110.0295
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -0.75026,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "step",
+        "shap_value": 0.7148,
+        "scaled_value": 2.62534,
+        "original_value": 617.0
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 0.52824,
+        "scaled_value": -0.26502,
+        "original_value": 68477.0143
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.16348,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.12851,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 0.00015,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "false_negative",
+    "example_rank": 1,
+    "test_index": 217978,
+    "true_label": 1,
+    "predicted_label": 0,
+    "predicted_probability": 4e-06,
+    "reconstructed_probability": 4e-06,
+    "prob_reconstruction_error": 0.0,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": -13.619977,
+    "final_margin_log_odds": -12.480534,
+    "top_risk_increasing_features": [
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.12063,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.07953,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 5e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.94064,
+        "scaled_value": -0.13961,
+        "original_value": 1.5467
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -3.0668,
+        "scaled_value": -0.16584,
+        "original_value": 535933.2498
+      },
+      {
+        "feature": "step",
+        "shap_value": -1.78015,
+        "scaled_value": -1.61863,
+        "original_value": 13.0
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.94064,
+        "scaled_value": -0.13961,
+        "original_value": 1.5467
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -3.0668,
+        "scaled_value": -0.16584,
+        "original_value": 535933.2498
+      },
+      {
+        "feature": "step",
+        "shap_value": -1.78015,
+        "scaled_value": -1.61863,
+        "original_value": 13.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": -1.12143,
+        "scaled_value": -0.09414,
+        "original_value": 123194.9484
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -1.02351,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": -0.88332,
+        "scaled_value": -0.26121,
+        "original_value": 79466.4352
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.12063,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.07953,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": -0.00434,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 5e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "false_negative",
+    "example_rank": 2,
+    "test_index": 543928,
+    "true_label": 1,
+    "predicted_label": 0,
+    "predicted_probability": 0.000131,
+    "reconstructed_probability": 0.000131,
+    "prob_reconstruction_error": 0.0,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": -10.076261,
+    "final_margin_log_odds": -8.936818,
+    "top_risk_increasing_features": [
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 0.75404,
+        "scaled_value": -0.28873,
+        "original_value": -0.0062
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": 0.19993,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.11956,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -8.15818,
+        "scaled_value": -0.09361,
+        "original_value": 23292.3018
+      },
+      {
+        "feature": "amount",
+        "shap_value": -1.34143,
+        "scaled_value": -0.25996,
+        "original_value": 23292.2834
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -1.06996,
+        "scaled_value": -0.20803,
+        "original_value": 392364.6409
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -8.15818,
+        "scaled_value": -0.09361,
+        "original_value": 23292.3018
+      },
+      {
+        "feature": "amount",
+        "shap_value": -1.34143,
+        "scaled_value": -0.25996,
+        "original_value": 23292.2834
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -1.06996,
+        "scaled_value": -0.20803,
+        "original_value": 392364.6409
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": 0.75404,
+        "scaled_value": -0.28873,
+        "original_value": -0.0062
+      },
+      {
+        "feature": "step",
+        "shap_value": -0.66094,
+        "scaled_value": -1.56242,
+        "original_value": 21.0
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": 0.19993,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.11956,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": 0.06234,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": 0.01775,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 0.00063,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "true_negative",
+    "example_rank": 1,
+    "test_index": 978544,
+    "true_label": 0,
+    "predicted_label": 0,
+    "predicted_probability": 0.0,
+    "reconstructed_probability": 0.0,
+    "prob_reconstruction_error": 0.0,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": -24.03284,
+    "final_margin_log_odds": -22.893397,
+    "top_risk_increasing_features": [
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.06259,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 6e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.71081,
+        "scaled_value": -0.13961,
+        "original_value": 0.1885
+      },
+      {
+        "feature": "step",
+        "shap_value": -4.43061,
+        "scaled_value": -1.40081,
+        "original_value": 44.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": -3.43786,
+        "scaled_value": -0.19028,
+        "original_value": 65274.453
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.71081,
+        "scaled_value": -0.13961,
+        "original_value": 0.1885
+      },
+      {
+        "feature": "step",
+        "shap_value": -4.43061,
+        "scaled_value": -1.40081,
+        "original_value": 44.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": -3.43786,
+        "scaled_value": -0.19028,
+        "original_value": 65274.453
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": -3.20269,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -3.07106,
+        "scaled_value": 2.12773,
+        "original_value": 8342139.381
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": -2.71323,
+        "scaled_value": -0.16837,
+        "original_value": 347552.101
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -1.42218,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": -0.10705,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.06259,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 6e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  },
+  {
+    "group": "true_negative",
+    "example_rank": 2,
+    "test_index": 967596,
+    "true_label": 0,
+    "predicted_label": 0,
+    "predicted_probability": 0.0,
+    "reconstructed_probability": 0.0,
+    "prob_reconstruction_error": 0.0,
+    "threshold_used": 0.997336,
+    "base_value_log_odds": 1.139443,
+    "shap_sum_log_odds": -23.751807,
+    "final_margin_log_odds": -22.612364,
+    "top_risk_increasing_features": [
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.05956,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 6e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ],
+    "top_risk_decreasing_features": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.72252,
+        "scaled_value": -0.13961,
+        "original_value": 0.0226
+      },
+      {
+        "feature": "step",
+        "shap_value": -3.95062,
+        "scaled_value": -1.40081,
+        "original_value": 44.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": -3.29073,
+        "scaled_value": -0.11363,
+        "original_value": 111450.8358
+      }
+    ],
+    "all_contributions": [
+      {
+        "feature": "amount_to_balance_ratio",
+        "shap_value": -5.72252,
+        "scaled_value": -0.13961,
+        "original_value": 0.0226
+      },
+      {
+        "feature": "step",
+        "shap_value": -3.95062,
+        "scaled_value": -1.40081,
+        "original_value": 44.0
+      },
+      {
+        "feature": "amount",
+        "shap_value": -3.29073,
+        "scaled_value": -0.11363,
+        "original_value": 111450.8358
+      },
+      {
+        "feature": "oldbalanceDest",
+        "shap_value": -3.24514,
+        "scaled_value": 0.6729,
+        "original_value": 3390600.995
+      },
+      {
+        "feature": "type_CASH_IN",
+        "shap_value": -3.14499,
+        "scaled_value": 1.0,
+        "original_value": 1.0
+      },
+      {
+        "feature": "oldbalanceOrg",
+        "shap_value": -2.90402,
+        "scaled_value": 1.23623,
+        "original_value": 4403480.6254
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "shap_value": -1.42755,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_TRANSFER",
+        "shap_value": -0.12586,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_PAYMENT",
+        "shap_value": 0.05956,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      },
+      {
+        "feature": "type_DEBIT",
+        "shap_value": 6e-05,
+        "scaled_value": 0.0,
+        "original_value": 0.0
+      }
+    ]
+  }
+]

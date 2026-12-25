@@ -1,0 +1,53 @@
+{
+  "experiment": "post_transaction",
+  "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\post_transaction\\xgboost.joblib",
+  "shap_version": "0.54.1",
+  "xgboost_version": "3.4.1",
+  "random_state": 42,
+  "feature_count": 15,
+  "feature_order": [
+    "step",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "balance_change_orig",
+    "balance_change_dest",
+    "amount_to_balance_ratio",
+    "is_zero_balance_orig",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER"
+  ],
+  "positive_class_label": 1,
+  "explainer_output_space": "raw_margin_log_odds",
+  "threshold_used": 0.99383,
+  "base_value_log_odds": 2.042109,
+  "explanation_sample": {
+    "total_sample_rows": 5000,
+    "fraud_rows": 1643,
+    "legitimate_rows": 3357,
+    "sample_fraud_pct": 32.86
+  },
+  "max_prob_reconstruction_error": 5.3e-07,
+  "mean_prob_reconstruction_error": 1e-08,
+  "runtime_sec": 17.97,
+  "memory_before_mb": 376.04,
+  "memory_after_mb": 421.43,
+  "saved_files": {
+    "global_importance_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\global_feature_importance.csv",
+    "bar_plot": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\shap_feature_importance_bar.png",
+    "beeswarm_plot": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\shap_summary_beeswarm.png",
+    "local_explanations_json": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\local_explanations.json",
+    "local_explanations_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\local_explanations_summary.csv",
+    "waterfalls": {
+      "true_positive": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\waterfalls\\true_positive_idx_1059516.png",
+      "false_positive": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\waterfalls\\false_positive_idx_6024716.png",
+      "false_negative": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\waterfalls\\false_negative_idx_217978.png",
+      "true_negative": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\explainability\\post_transaction\\waterfalls\\true_negative_idx_2108889.png"
+    }
+  }
+}
