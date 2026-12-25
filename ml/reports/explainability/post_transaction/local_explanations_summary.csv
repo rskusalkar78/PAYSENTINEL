@@ -1,0 +1,9 @@
+group,test_index,true_label,pred_prob,base_log_odds,final_log_odds,top_pos_feature,top_neg_feature,prob_recon_err
+true_positive,1059516,1,1.0,2.042109,15.806164,amount_to_balance_ratio,type_CASH_OUT,2e-08
+true_positive,1030577,1,1.0,2.042109,15.880869,amount_to_balance_ratio,type_CASH_OUT,1e-08
+false_positive,6024716,0,0.999961,2.042109,10.148539,amount_to_balance_ratio,balance_change_orig,3e-08
+false_positive,6192044,0,0.999953,2.042109,9.960113,amount_to_balance_ratio,amount,4e-08
+false_negative,217978,1,0.0,2.042109,-16.227516,balance_change_orig,amount_to_balance_ratio,0.0
+false_negative,543928,1,7e-06,2.042109,-11.849077,is_zero_balance_orig,amount_to_balance_ratio,0.0
+true_negative,2108889,0,0.0,2.042109,-20.33143,type_PAYMENT,amount_to_balance_ratio,0.0
+true_negative,1309881,0,0.0,2.042109,-20.271098,type_PAYMENT,amount_to_balance_ratio,0.0
