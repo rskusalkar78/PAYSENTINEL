@@ -1,0 +1,73 @@
+{
+  "brier_score": 0.000834,
+  "baseline_brier_constant_prior": 0.001289,
+  "fraud_probability_distribution": {
+    "min": 4e-06,
+    "median": 0.999957,
+    "mean": 0.985929,
+    "q95": 0.999997,
+    "q99": 0.999998,
+    "max": 0.999998
+  },
+  "legit_probability_distribution": {
+    "min": 0.0,
+    "median": 3e-06,
+    "mean": 0.001023,
+    "q95": 0.000159,
+    "q99": 0.000837,
+    "max": 0.999973
+  },
+  "uniform_bins": {
+    "mean_predicted_prob": [
+      6e-05,
+      0.145396,
+      0.250462,
+      0.350299,
+      0.446106,
+      0.552816,
+      0.650412,
+      0.750178,
+      0.852935,
+      0.989407
+    ],
+    "observed_fraud_rate": [
+      6e-06,
+      0.00885,
+      0.014493,
+      0.041096,
+      0.013514,
+      0.052632,
+      0.04,
+      0.091603,
+      0.086294,
+      0.669613
+    ]
+  },
+  "quantile_bins": {
+    "mean_predicted_prob": [
+      0.0,
+      0.0,
+      1e-06,
+      2e-06,
+      3e-06,
+      4e-06,
+      7e-06,
+      1.4e-05,
+      3.6e-05,
+      0.022877
+    ],
+    "observed_fraud_rate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      8e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.012903
+    ]
+  },
+  "interpretation": "XGBoost was trained with scale_pos_weight = 773.7481, which shifts raw predicted margins and probabilities strongly upward. A raw score of 0.99 does NOT correspond to a 99% real-world fraud probability. If calibrated probabilities are required downstream, fit Platt scaling (logistic regression) or isotonic regression strictly on the validation subset in a separate experiment without modifying the baseline candidate model."
+}

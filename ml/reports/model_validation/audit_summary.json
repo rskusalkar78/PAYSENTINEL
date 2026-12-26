@@ -1,0 +1,372 @@
+{
+  "random_state": 42,
+  "model_audited": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\pre_transaction\\xgboost.joblib",
+  "separate_retrospective_model_note": "Post-transaction XGBoost was intentionally NOT mixed into real-time audit metrics.",
+  "total_audit_runtime_sec": 47.64,
+  "final_rss_mb": 226.09,
+  "audit_a_error_analysis": {
+    "counts": {
+      "true_positives": 1460,
+      "false_positives": 120,
+      "false_negatives": 183,
+      "true_negatives": 1270761
+    },
+    "tx_type_breakdown": {
+      "false_positives": {
+        "CASH_OUT": 100,
+        "TRANSFER": 20
+      },
+      "false_negatives": {
+        "CASH_OUT": 174,
+        "TRANSFER": 9
+      },
+      "true_positives": {
+        "TRANSFER": 836,
+        "CASH_OUT": 624
+      }
+    },
+    "amount_stats": {
+      "true_positives": {
+        "count": 1460,
+        "min": 0.0156,
+        "q25": 161962.8164,
+        "median": 553648.0625,
+        "q75": 1761127.8125,
+        "q95": 8752000.0,
+        "max": 10000000.0,
+        "mean": 1613671.125
+      },
+      "false_positives": {
+        "count": 120,
+        "min": 5439.9531,
+        "q25": 63808.6797,
+        "median": 142362.0625,
+        "q75": 302823.0859,
+        "q95": 515836.6781,
+        "max": 695156.625,
+        "mean": 199149.2031
+      },
+      "false_negatives": {
+        "count": 183,
+        "min": 119.0,
+        "q25": 50075.5664,
+        "median": 113921.0234,
+        "q75": 212351.5156,
+        "q95": 362764.6531,
+        "max": 521986.25,
+        "mean": 145986.8594
+      },
+      "true_negatives_sample_50k": {
+        "count": 50000,
+        "min": 0.3281,
+        "q25": 13241.4297,
+        "median": 74215.8359,
+        "q75": 209088.4766,
+        "q95": 509229.5281,
+        "max": 48672212.0,
+        "mean": 177039.2812
+      }
+    },
+    "amount_to_balance_ratio_stats": {
+      "true_positives": {
+        "count": 1460,
+        "min": 0.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "q95": 1.0,
+        "max": 1.0,
+        "mean": 0.9901
+      },
+      "false_positives": {
+        "count": 120,
+        "min": 0.9688,
+        "q25": 0.9766,
+        "median": 0.9844,
+        "q75": 0.9922,
+        "q95": 1.0,
+        "max": 1.0,
+        "mean": 0.9852
+      },
+      "false_negatives": {
+        "count": 183,
+        "min": 0.9922,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "q95": 1.0,
+        "max": 277970.875,
+        "mean": 2640.2834
+      },
+      "true_negatives_sample_50k": {
+        "count": 50000,
+        "min": 0.0,
+        "q25": 0.2266,
+        "median": 6.3164,
+        "q75": 11409.8262,
+        "q95": 307592.1219,
+        "max": 48672212.0,
+        "mean": 70331.7422
+      }
+    },
+    "high_ratio_ge_0.90_pct": {
+      "true_positives": 97.95,
+      "false_positives": 100.0,
+      "false_negatives": 100.0
+    },
+    "saved_files": {
+      "false_positive_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\model_validation\\false_positive_analysis.csv",
+      "false_negative_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\model_validation\\false_negative_analysis.csv"
+    }
+  },
+  "audit_b_natural_prevalence": {
+    "total_test_rows": 1272524,
+    "legitimate_count": 1270881,
+    "fraud_count": 1643,
+    "natural_fraud_prevalence_pct": 0.1291,
+    "at_default_0.5": {
+      "threshold": 0.5,
+      "precision": 0.5575,
+      "recall": 0.9921,
+      "f1": 0.7138,
+      "pr_auc": 0.9651,
+      "roc_auc": 0.9996,
+      "tn": 1269587,
+      "fp": 1294,
+      "fn": 13,
+      "tp": 1630,
+      "fpr": 0.001018,
+      "fnr": 0.007912,
+      "flagged_count": 2924,
+      "flagged_pct": 0.2298
+    },
+    "at_val_optimal_threshold": {
+      "threshold": 0.997336,
+      "precision": 0.9241,
+      "recall": 0.8886,
+      "f1": 0.906,
+      "pr_auc": 0.9651,
+      "roc_auc": 0.9996,
+      "tn": 1270761,
+      "fp": 120,
+      "fn": 183,
+      "tp": 1460,
+      "fpr": 9.4e-05,
+      "fnr": 0.111382,
+      "flagged_count": 1580,
+      "flagged_pct": 0.1242
+    }
+  },
+  "audit_c_temporal_feasibility": {
+    "current_random_split_step_ranges": {
+      "train": {
+        "rows": 4072076,
+        "fraud_count": 5256,
+        "step_min": 1.0,
+        "step_q25": 155.0,
+        "step_median": 239.0,
+        "step_q75": 335.0,
+        "step_max": 743.0
+      },
+      "validation": {
+        "rows": 1018020,
+        "fraud_count": 1314,
+        "step_min": 1.0,
+        "step_q25": 156.0,
+        "step_median": 239.0,
+        "step_q75": 334.0,
+        "step_max": 742.0
+      },
+      "test": {
+        "rows": 1272524,
+        "fraud_count": 1643,
+        "step_min": 1.0,
+        "step_q25": 156.0,
+        "step_median": 239.0,
+        "step_q75": 335.0,
+        "step_max": 743.0
+      }
+    },
+    "temporal_overlap_detected": true,
+    "proposed_chronological_split": {
+      "train_step_range": "step <= 300",
+      "validation_step_range": "301 <= step <= 355",
+      "test_step_range": "step > 355",
+      "approx_split_ratio": "64% / 16% / 20% (chronological, zero future-to-past overlap)"
+    },
+    "note": "Existing models were trained using stratified random splits where earlier and later steps appear in train, validation, and test sets. Evaluating them on a temporal subset would NOT be a valid out-of-time test because later-step rows were already seen in training. Proper out-of-time validation requires a separate chronological retraining experiment."
+  },
+  "audit_d_threshold_stability": {
+    "saved_val_threshold": 0.997336,
+    "bootstrap_iterations": 200,
+    "bootstrap_threshold_stats": {
+      "mean": 0.997082,
+      "std": 0.000701,
+      "p2_5": 0.995571,
+      "median": 0.997336,
+      "p97_5": 0.997955
+    },
+    "bootstrap_f1_stats": {
+      "mean": 0.9038,
+      "std": 0.0058,
+      "p2_5": 0.8939,
+      "p97_5": 0.9156
+    },
+    "threshold_sweep_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\model_validation\\threshold_stability.csv"
+  },
+  "audit_e_calibration": {
+    "brier_score": 0.000834,
+    "baseline_brier_constant_prior": 0.001289,
+    "fraud_probability_distribution": {
+      "min": 4e-06,
+      "median": 0.999957,
+      "mean": 0.985929,
+      "q95": 0.999997,
+      "q99": 0.999998,
+      "max": 0.999998
+    },
+    "legit_probability_distribution": {
+      "min": 0.0,
+      "median": 3e-06,
+      "mean": 0.001023,
+      "q95": 0.000159,
+      "q99": 0.000837,
+      "max": 0.999973
+    },
+    "uniform_bins": {
+      "mean_predicted_prob": [
+        6e-05,
+        0.145396,
+        0.250462,
+        0.350299,
+        0.446106,
+        0.552816,
+        0.650412,
+        0.750178,
+        0.852935,
+        0.989407
+      ],
+      "observed_fraud_rate": [
+        6e-06,
+        0.00885,
+        0.014493,
+        0.041096,
+        0.013514,
+        0.052632,
+        0.04,
+        0.091603,
+        0.086294,
+        0.669613
+      ]
+    },
+    "quantile_bins": {
+      "mean_predicted_prob": [
+        0.0,
+        0.0,
+        1e-06,
+        2e-06,
+        3e-06,
+        4e-06,
+        7e-06,
+        1.4e-05,
+        3.6e-05,
+        0.022877
+      ],
+      "observed_fraud_rate": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.012903
+      ]
+    },
+    "interpretation": "XGBoost was trained with scale_pos_weight = 773.7481, which shifts raw predicted margins and probabilities strongly upward. A raw score of 0.99 does NOT correspond to a 99% real-world fraud probability. If calibrated probabilities are required downstream, fit Platt scaling (logistic regression) or isotonic regression strictly on the validation subset in a separate experiment without modifying the baseline candidate model."
+  },
+  "audit_f_latency_benchmark": {
+    "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\pre_transaction\\xgboost.joblib",
+    "model_load_time_ms": 19.56,
+    "rss_before_load_mb": 296.54,
+    "rss_after_load_mb": 298.12,
+    "single_tx_latency_ms": {
+      "n_runs": 200,
+      "p50_ms": 4.529,
+      "p95_ms": 7.525,
+      "p99_ms": 12.041,
+      "mean_ms": 5.037
+    },
+    "batch_benchmarks": {
+      "1": {
+        "batch_size": 1,
+        "p50_ms": 4.791,
+        "p95_ms": 6.876,
+        "p99_ms": 8.53,
+        "throughput_tx_per_sec": 208.7
+      },
+      "100": {
+        "batch_size": 100,
+        "p50_ms": 5.421,
+        "p95_ms": 7.262,
+        "p99_ms": 8.335,
+        "throughput_tx_per_sec": 18445.6
+      },
+      "1000": {
+        "batch_size": 1000,
+        "p50_ms": 7.803,
+        "p95_ms": 9.125,
+        "p99_ms": 9.209,
+        "throughput_tx_per_sec": 128149.3
+      },
+      "10000": {
+        "batch_size": 10000,
+        "p50_ms": 23.365,
+        "p95_ms": 26.245,
+        "p99_ms": 26.729,
+        "throughput_tx_per_sec": 427985.1
+      }
+    },
+    "caveat": "Measured locally on CPU (Intel Core i3-1315U, 7.63 GB RAM) using pre-scaled NumPy arrays. Does NOT include API serialization, network I/O, feature lookup, or database latency."
+  },
+  "audit_g_feature_availability": [
+    {
+      "feature": "amount",
+      "available_pre_auth": "YES",
+      "risk_level": "LOW",
+      "notes": "Known at transaction initiation in all payment systems."
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "available_pre_auth": "YES (internal accounts)",
+      "risk_level": "LOW\u2013MEDIUM",
+      "notes": "Available for issuer/on-us accounts; may be unavailable for external card/acquirer flows."
+    },
+    {
+      "feature": "oldbalanceDest",
+      "available_pre_auth": "CONDITIONAL / OFTEN NO",
+      "risk_level": "HIGH",
+      "notes": "Assumes destination account balance is readable prior to authorization. Typically NOT available for cross-bank, inter-network, or external merchant transfers. Requires replacement or removal for external-network deployments."
+    },
+    {
+      "feature": "amount_to_balance_ratio",
+      "available_pre_auth": "YES (depends on oldbalanceOrg)",
+      "risk_level": "MEDIUM",
+      "notes": "Top SHAP driver. Safe to compute pre-auth when oldbalanceOrg is known, but high ratios can trigger false alarms on legitimate full-balance withdrawals or low-balance accounts."
+    },
+    {
+      "feature": "step",
+      "available_pre_auth": "REQUIRES MAPPING",
+      "risk_level": "MEDIUM",
+      "notes": "PaySim simulation hour index (1\u2013743). Real systems must replace raw monotonic step with cyclical time-of-day / day-of-week features to avoid temporal drift/extrapolation."
+    },
+    {
+      "feature": "type_CASH_IN, type_CASH_OUT, type_DEBIT, type_PAYMENT, type_TRANSFER",
+      "available_pre_auth": "YES",
+      "risk_level": "LOW",
+      "notes": "Known at initiation; channel names must be mapped to production payment rails."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\pre_transaction\\xgboost.joblib",
+  "model_load_time_ms": 19.56,
+  "rss_before_load_mb": 296.54,
+  "rss_after_load_mb": 298.12,
+  "single_tx_latency_ms": {
+    "n_runs": 200,
+    "p50_ms": 4.529,
+    "p95_ms": 7.525,
+    "p99_ms": 12.041,
+    "mean_ms": 5.037
+  },
+  "batch_benchmarks": {
+    "1": {
+      "batch_size": 1,
+      "p50_ms": 4.791,
+      "p95_ms": 6.876,
+      "p99_ms": 8.53,
+      "throughput_tx_per_sec": 208.7
+    },
+    "100": {
+      "batch_size": 100,
+      "p50_ms": 5.421,
+      "p95_ms": 7.262,
+      "p99_ms": 8.335,
+      "throughput_tx_per_sec": 18445.6
+    },
+    "1000": {
+      "batch_size": 1000,
+      "p50_ms": 7.803,
+      "p95_ms": 9.125,
+      "p99_ms": 9.209,
+      "throughput_tx_per_sec": 128149.3
+    },
+    "10000": {
+      "batch_size": 10000,
+      "p50_ms": 23.365,
+      "p95_ms": 26.245,
+      "p99_ms": 26.729,
+      "throughput_tx_per_sec": 427985.1
+    }
+  },
+  "caveat": "Measured locally on CPU (Intel Core i3-1315U, 7.63 GB RAM) using pre-scaled NumPy arrays. Does NOT include API serialization, network I/O, feature lookup, or database latency."
+}
