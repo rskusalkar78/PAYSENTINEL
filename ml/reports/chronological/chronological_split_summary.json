@@ -1,0 +1,38 @@
+{
+  "train": {
+    "step_min": 1,
+    "step_max": 300,
+    "rows": 4073650,
+    "row_share_pct": 64.02,
+    "fraud_count": 3401,
+    "fraud_share_pct": 41.41,
+    "fraud_prevalence_pct": 0.0835
+  },
+  "val_calib": {
+    "step_min": 301,
+    "step_max": 350,
+    "rows": 870265,
+    "row_share_pct": 13.68,
+    "fraud_count": 500,
+    "fraud_share_pct": 6.09,
+    "fraud_prevalence_pct": 0.0575
+  },
+  "val_thresh": {
+    "step_min": 351,
+    "step_max": 399,
+    "rows": 812205,
+    "row_share_pct": 12.77,
+    "fraud_count": 560,
+    "fraud_share_pct": 6.82,
+    "fraud_prevalence_pct": 0.0689
+  },
+  "test": {
+    "step_min": 400,
+    "step_max": 743,
+    "rows": 606500,
+    "row_share_pct": 9.53,
+    "fraud_count": 3752,
+    "fraud_share_pct": 45.68,
+    "fraud_prevalence_pct": 0.6186
+  }
+}
