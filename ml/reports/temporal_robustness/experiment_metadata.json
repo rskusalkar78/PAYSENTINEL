@@ -1,0 +1,989 @@
+{
+  "total_runtime_sec": 203.69,
+  "final_rss_mb": 241.61,
+  "benchmark_caveat": "Steps 400\u2013743 are a previously consumed development benchmark, NOT an untouched final test.",
+  "variants": {
+    "baseline_with_step": {
+      "variant": "baseline_with_step",
+      "feature_count": 9,
+      "features": [
+        "step",
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+      ],
+      "scale_cols": [
+        "step",
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio"
+      ],
+      "scale_pos_weight_train_only": 1196.7801,
+      "train_time_sec": 46.58,
+      "model_size_mb": 0.2092,
+      "rss_before_mb": 577.34,
+      "rss_after_mb": 582.52,
+      "best_calibrator_val_thresh": "isotonic",
+      "raw_f1_opt_threshold_val_thresh": 0.949966,
+      "cal_f1_opt_threshold_val_thresh": 0.357143,
+      "calibration_val_thresh": {
+        "raw": {
+          "pr_auc": 0.8508,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000514,
+          "ece_10bin": 0.000715,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              4.4e-05,
+              0.14806,
+              0.247461,
+              0.351097,
+              0.450069,
+              0.541026,
+              0.65756,
+              0.731736,
+              0.858473,
+              0.992674
+            ],
+            "observed_fraud_rate": [
+              5e-06,
+              0.040541,
+              0.047619,
+              0.075581,
+              0.159236,
+              0.134615,
+              0.107143,
+              0.15493,
+              0.158416,
+              0.757315
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.8508,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000239,
+          "ece_10bin": 7.9e-05,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              8.6e-05,
+              0.133682,
+              0.219931,
+              0.336985,
+              0.441314,
+              0.555016,
+              0.657839,
+              0.752189,
+              0.852068,
+              0.980049
+            ],
+            "observed_fraud_rate": [
+              0.000115,
+              0.149606,
+              0.21875,
+              0.454545,
+              0.35,
+              0.510638,
+              0.574074,
+              0.666667,
+              0.5,
+              0.953795
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.8408,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000231,
+          "ece_10bin": 3.3e-05,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              5.7e-05,
+              0.139262,
+              0.358078,
+              0.433333,
+              0.661448,
+              0.732466,
+              0.833333,
+              0.990676
+            ],
+            "observed_fraud_rate": [
+              5.7e-05,
+              0.150183,
+              0.428571,
+              0.375,
+              0.598086,
+              0.769231,
+              0.75,
+              0.979757
+            ]
+          }
+        }
+      },
+      "calibration_dev_bench_400_743": {
+        "raw": {
+          "pr_auc": 0.9665,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000921,
+          "ece_10bin": 0.00047,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              4.4e-05,
+              0.148502,
+              0.254373,
+              0.352032,
+              0.44727,
+              0.548899,
+              0.657178,
+              0.728216,
+              0.859457,
+              0.995821
+            ],
+            "observed_fraud_rate": [
+              2.8e-05,
+              0.171053,
+              0.326087,
+              0.454976,
+              0.543651,
+              0.568182,
+              0.627615,
+              0.767606,
+              0.585987,
+              0.95438
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.9665,
+          "roc_auc": 0.9998,
+          "brier_score": 0.001564,
+          "ece_10bin": 0.001696,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              0.000139,
+              0.128756,
+              0.217479,
+              0.341731,
+              0.442579,
+              0.555276,
+              0.659299,
+              0.751264,
+              0.847316,
+              0.979719
+            ],
+            "observed_fraud_rate": [
+              0.001101,
+              0.71875,
+              0.583333,
+              0.64,
+              0.905882,
+              0.870293,
+              0.88412,
+              0.921986,
+              0.93662,
+              0.991384
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.9636,
+          "roc_auc": 0.9997,
+          "brier_score": 0.00152,
+          "ece_10bin": 0.001801,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              9e-05,
+              0.139486,
+              0.236602,
+              0.354523,
+              0.433333,
+              0.660668,
+              0.735471,
+              0.833333,
+              0.989614
+            ],
+            "observed_fraud_rate": [
+              0.000543,
+              0.614112,
+              1.0,
+              0.761905,
+              0.855769,
+              0.911157,
+              0.940476,
+              0.972973,
+              0.999343
+            ]
+          }
+        }
+      },
+      "dev_bench_metrics_raw_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9006,
+        "recall": 0.8763,
+        "f1": 0.8883,
+        "pr_auc": 0.9665,
+        "roc_auc": 0.9998,
+        "brier_score": 0.000921,
+        "ece_10bin": 0.00047,
+        "tn": 602385,
+        "fp": 363,
+        "fn": 464,
+        "tp": 3288,
+        "fpr": 0.000602,
+        "fnr": 0.123667
+      },
+      "dev_bench_metrics_raw_f1_opt": {
+        "threshold": 0.949966,
+        "precision": 0.9573,
+        "recall": 0.7644,
+        "f1": 0.85,
+        "pr_auc": 0.9665,
+        "roc_auc": 0.9998,
+        "brier_score": 0.000921,
+        "ece_10bin": 0.00047,
+        "tn": 602620,
+        "fp": 128,
+        "fn": 884,
+        "tp": 2868,
+        "fpr": 0.000212,
+        "fnr": 0.235608
+      },
+      "dev_bench_metrics_cal_f1_opt": {
+        "threshold": 0.357143,
+        "precision": 0.9586,
+        "recall": 0.7583,
+        "f1": 0.8467,
+        "pr_auc": 0.9636,
+        "roc_auc": 0.9997,
+        "brier_score": 0.00152,
+        "ece_10bin": 0.001801,
+        "tn": 602625,
+        "fp": 123,
+        "fn": 907,
+        "tp": 2845,
+        "fpr": 0.000204,
+        "fnr": 0.241738
+      },
+      "single_tx_latency_ms": {
+        "p50_ms": 2.763,
+        "p95_ms": 3.871,
+        "p99_ms": 5.048
+      },
+      "shap_top_features": [
+        {
+          "feature": "amount_to_balance_ratio",
+          "mean_abs_shap": 5.224891773243994,
+          "rank": 1
+        },
+        {
+          "feature": "step",
+          "mean_abs_shap": 2.757871140933037,
+          "rank": 2
+        },
+        {
+          "feature": "amount",
+          "mean_abs_shap": 1.359419865768403,
+          "rank": 3
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "mean_abs_shap": 1.282640155949071,
+          "rank": 4
+        },
+        {
+          "feature": "type_PAYMENT",
+          "mean_abs_shap": 0.9661163785085082,
+          "rank": 5
+        },
+        {
+          "feature": "type_CASH_IN",
+          "mean_abs_shap": 0.5913687831543386,
+          "rank": 6
+        },
+        {
+          "feature": "type_TRANSFER",
+          "mean_abs_shap": 0.4195234035223723,
+          "rank": 7
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "mean_abs_shap": 0.4091515029818489,
+          "rank": 8
+        },
+        {
+          "feature": "type_DEBIT",
+          "mean_abs_shap": 0.008117271562258247,
+          "rank": 9
+        }
+      ],
+      "saved_files": {
+        "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\temporal_robustness\\baseline_with_step\\xgboost.joblib",
+        "shap_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\baseline_with_step\\shap_global_importance.csv",
+        "shap_bar": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\baseline_with_step\\shap_bar.png",
+        "shap_beeswarm": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\baseline_with_step\\shap_beeswarm.png"
+      },
+      "benchmark_caveat": "Steps 400\u2013743 are a previously consumed development benchmark, NOT an untouched final test."
+    },
+    "no_step": {
+      "variant": "no_step",
+      "feature_count": 8,
+      "features": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+      ],
+      "scale_cols": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio"
+      ],
+      "scale_pos_weight_train_only": 1196.7801,
+      "train_time_sec": 56.69,
+      "model_size_mb": 0.196,
+      "rss_before_mb": 570.63,
+      "rss_after_mb": 571.1,
+      "best_calibrator_val_thresh": "isotonic",
+      "raw_f1_opt_threshold_val_thresh": 0.998383,
+      "cal_f1_opt_threshold_val_thresh": 0.428571,
+      "calibration_val_thresh": {
+        "raw": {
+          "pr_auc": 0.8618,
+          "roc_auc": 0.9998,
+          "brier_score": 0.002724,
+          "ece_10bin": 0.006497,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              0.000237,
+              0.146775,
+              0.236718,
+              0.318664,
+              0.442225,
+              0.547236,
+              0.649666,
+              0.733166,
+              0.841465,
+              0.99083
+            ],
+            "observed_fraud_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.328638
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.8618,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000225,
+          "ece_10bin": 0.000124,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              4.9e-05,
+              0.153162,
+              0.2283,
+              0.336882,
+              0.444256,
+              0.565838,
+              0.63668,
+              0.750819,
+              0.8586,
+              0.969946
+            ],
+            "observed_fraud_rate": [
+              1.6e-05,
+              0.114019,
+              0.135135,
+              0.279412,
+              0.393443,
+              0.632075,
+              0.709677,
+              0.804878,
+              0.875,
+              0.995495
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.8486,
+          "roc_auc": 0.9998,
+          "brier_score": 0.000222,
+          "ece_10bin": 6e-05,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              4.9e-05,
+              0.154242,
+              0.246173,
+              0.372626,
+              0.422887,
+              0.58815,
+              0.673913,
+              0.757576,
+              0.833333,
+              0.991724
+            ],
+            "observed_fraud_rate": [
+              6.8e-05,
+              0.137466,
+              0.163265,
+              0.0,
+              0.358974,
+              0.75,
+              0.673469,
+              0.678899,
+              0.836735,
+              0.983264
+            ]
+          }
+        }
+      },
+      "calibration_dev_bench_400_743": {
+        "raw": {
+          "pr_auc": 0.9726,
+          "roc_auc": 0.9998,
+          "brier_score": 0.002593,
+          "ece_10bin": 0.005614,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              0.000212,
+              0.146795,
+              0.236501,
+              0.318217,
+              0.440803,
+              0.551516,
+              0.650878,
+              0.736077,
+              0.846257,
+              0.995372
+            ],
+            "observed_fraud_rate": [
+              2e-06,
+              0.0,
+              0.0003,
+              0.0,
+              0.0,
+              0.022613,
+              0.0,
+              0.035088,
+              0.189189,
+              0.804137
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.9726,
+          "roc_auc": 0.9998,
+          "brier_score": 0.001423,
+          "ece_10bin": 0.001859,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              5.4e-05,
+              0.155802,
+              0.231869,
+              0.340503,
+              0.444313,
+              0.571179,
+              0.640632,
+              0.755512,
+              0.860756,
+              0.966076
+            ],
+            "observed_fraud_rate": [
+              0.000163,
+              0.494148,
+              0.674779,
+              0.837209,
+              0.854167,
+              0.934924,
+              0.953975,
+              0.960432,
+              0.991736,
+              1.0
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.9692,
+          "roc_auc": 0.999,
+          "brier_score": 0.001428,
+          "ece_10bin": 0.001749,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              8.3e-05,
+              0.15627,
+              0.243902,
+              0.423169,
+              0.588214,
+              0.673913,
+              0.757576,
+              0.833333,
+              0.992088
+            ],
+            "observed_fraud_rate": [
+              0.000569,
+              0.639241,
+              0.815534,
+              0.837681,
+              0.929825,
+              0.933036,
+              0.958029,
+              0.963636,
+              0.999322
+            ]
+          }
+        }
+      },
+      "dev_bench_metrics_raw_0.5": {
+        "threshold": 0.5,
+        "precision": 0.7282,
+        "recall": 0.9995,
+        "f1": 0.8425,
+        "pr_auc": 0.9726,
+        "roc_auc": 0.9998,
+        "brier_score": 0.002593,
+        "ece_10bin": 0.005614,
+        "tn": 601348,
+        "fp": 1400,
+        "fn": 2,
+        "tp": 3750,
+        "fpr": 0.002323,
+        "fnr": 0.000533
+      },
+      "dev_bench_metrics_raw_f1_opt": {
+        "threshold": 0.998383,
+        "precision": 0.9696,
+        "recall": 0.7484,
+        "f1": 0.8448,
+        "pr_auc": 0.9726,
+        "roc_auc": 0.9998,
+        "brier_score": 0.002593,
+        "ece_10bin": 0.005614,
+        "tn": 602660,
+        "fp": 88,
+        "fn": 944,
+        "tp": 2808,
+        "fpr": 0.000146,
+        "fnr": 0.251599
+      },
+      "dev_bench_metrics_cal_f1_opt": {
+        "threshold": 0.428571,
+        "precision": 0.9691,
+        "recall": 0.7516,
+        "f1": 0.8466,
+        "pr_auc": 0.9692,
+        "roc_auc": 0.999,
+        "brier_score": 0.001428,
+        "ece_10bin": 0.001749,
+        "tn": 602658,
+        "fp": 90,
+        "fn": 932,
+        "tp": 2820,
+        "fpr": 0.000149,
+        "fnr": 0.248401
+      },
+      "single_tx_latency_ms": {
+        "p50_ms": 2.662,
+        "p95_ms": 4.477,
+        "p99_ms": 5.793
+      },
+      "shap_top_features": [
+        {
+          "feature": "amount_to_balance_ratio",
+          "mean_abs_shap": 5.200344026699662,
+          "rank": 1
+        },
+        {
+          "feature": "amount",
+          "mean_abs_shap": 1.8199367246579379,
+          "rank": 2
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "mean_abs_shap": 1.574778623705171,
+          "rank": 3
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "mean_abs_shap": 0.9212562467247247,
+          "rank": 4
+        },
+        {
+          "feature": "type_PAYMENT",
+          "mean_abs_shap": 0.8909344478003681,
+          "rank": 5
+        },
+        {
+          "feature": "type_CASH_IN",
+          "mean_abs_shap": 0.49967791937962175,
+          "rank": 6
+        },
+        {
+          "feature": "type_TRANSFER",
+          "mean_abs_shap": 0.49668704103268685,
+          "rank": 7
+        },
+        {
+          "feature": "type_DEBIT",
+          "mean_abs_shap": 0.006375029676314444,
+          "rank": 8
+        }
+      ],
+      "saved_files": {
+        "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\temporal_robustness\\no_step\\xgboost.joblib",
+        "shap_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\no_step\\shap_global_importance.csv",
+        "shap_bar": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\no_step\\shap_bar.png",
+        "shap_beeswarm": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\no_step\\shap_beeswarm.png"
+      },
+      "benchmark_caveat": "Steps 400\u2013743 are a previously consumed development benchmark, NOT an untouched final test."
+    },
+    "cyclical_time": {
+      "variant": "cyclical_time",
+      "feature_count": 10,
+      "features": [
+        "hour_sin",
+        "hour_cos",
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+      ],
+      "scale_cols": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_to_balance_ratio"
+      ],
+      "scale_pos_weight_train_only": 1196.7801,
+      "train_time_sec": 47.81,
+      "model_size_mb": 0.2193,
+      "rss_before_mb": 705.17,
+      "rss_after_mb": 684.64,
+      "best_calibrator_val_thresh": "platt",
+      "raw_f1_opt_threshold_val_thresh": 0.998426,
+      "cal_f1_opt_threshold_val_thresh": 0.439306,
+      "calibration_val_thresh": {
+        "raw": {
+          "pr_auc": 0.8953,
+          "roc_auc": 0.9999,
+          "brier_score": 0.002116,
+          "ece_10bin": 0.002931,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              0.00039,
+              0.143935,
+              0.216219,
+              0.362859,
+              0.456286,
+              0.549726,
+              0.659366,
+              0.749527,
+              0.858556,
+              0.984076
+            ],
+            "observed_fraud_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.002625,
+              0.002294,
+              0.004016,
+              0.012195,
+              0.3469
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.8953,
+          "roc_auc": 0.9999,
+          "brier_score": 0.000189,
+          "ece_10bin": 5e-05,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              4.7e-05,
+              0.138027,
+              0.240344,
+              0.349006,
+              0.452166,
+              0.54709,
+              0.657324,
+              0.742397,
+              0.859863,
+              0.967459
+            ],
+            "observed_fraud_rate": [
+              4.4e-05,
+              0.111111,
+              0.140187,
+              0.395833,
+              0.430769,
+              0.58209,
+              0.659574,
+              0.789474,
+              0.884615,
+              0.996364
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.8851,
+          "roc_auc": 0.9999,
+          "brier_score": 0.00019,
+          "ece_10bin": 5.3e-05,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              6.6e-05,
+              0.112505,
+              0.230876,
+              0.3605,
+              0.467344,
+              0.529277,
+              0.764183,
+              0.986458
+            ],
+            "observed_fraud_rate": [
+              8.8e-05,
+              0.068966,
+              0.167832,
+              0.5,
+              0.415584,
+              0.554217,
+              0.703704,
+              0.978852
+            ]
+          }
+        }
+      },
+      "calibration_dev_bench_400_743": {
+        "raw": {
+          "pr_auc": 0.9774,
+          "roc_auc": 0.9999,
+          "brier_score": 0.001942,
+          "ece_10bin": 0.002474,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              0.000287,
+              0.141365,
+              0.22675,
+              0.361924,
+              0.467077,
+              0.544418,
+              0.655822,
+              0.739667,
+              0.860705,
+              0.993547
+            ],
+            "observed_fraud_rate": [
+              2e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.15625,
+              0.068493,
+              0.027559,
+              0.045627,
+              0.215278,
+              0.816933
+            ]
+          }
+        },
+        "platt": {
+          "pr_auc": 0.9774,
+          "roc_auc": 0.9999,
+          "brier_score": 0.001206,
+          "ece_10bin": 0.001548,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              6.4e-05,
+              0.138524,
+              0.249521,
+              0.349096,
+              0.453083,
+              0.546051,
+              0.653552,
+              0.746576,
+              0.860887,
+              0.962414
+            ],
+            "observed_fraud_rate": [
+              0.000435,
+              0.469512,
+              0.715909,
+              0.78481,
+              0.842553,
+              0.871681,
+              0.948357,
+              0.951128,
+              0.988764,
+              0.998838
+            ]
+          }
+        },
+        "isotonic": {
+          "pr_auc": 0.9751,
+          "roc_auc": 0.9997,
+          "brier_score": 0.001199,
+          "ece_10bin": 0.001388,
+          "reliability_curve": {
+            "mean_predicted_prob": [
+              9.4e-05,
+              0.113543,
+              0.232091,
+              0.349059,
+              0.467606,
+              0.529031,
+              0.677606,
+              0.764858,
+              0.850597,
+              0.982855
+            ],
+            "observed_fraud_rate": [
+              0.000703,
+              0.607595,
+              0.719231,
+              0.7,
+              0.843284,
+              0.859649,
+              1.0,
+              0.947005,
+              1.0,
+              0.996365
+            ]
+          }
+        }
+      },
+      "dev_bench_metrics_raw_0.5": {
+        "threshold": 0.5,
+        "precision": 0.7043,
+        "recall": 0.9984,
+        "f1": 0.8259,
+        "pr_auc": 0.9774,
+        "roc_auc": 0.9999,
+        "brier_score": 0.001942,
+        "ece_10bin": 0.002474,
+        "tn": 601175,
+        "fp": 1573,
+        "fn": 6,
+        "tp": 3746,
+        "fpr": 0.00261,
+        "fnr": 0.001599
+      },
+      "dev_bench_metrics_raw_f1_opt": {
+        "threshold": 0.998426,
+        "precision": 0.9712,
+        "recall": 0.7822,
+        "f1": 0.8665,
+        "pr_auc": 0.9774,
+        "roc_auc": 0.9999,
+        "brier_score": 0.001942,
+        "ece_10bin": 0.002474,
+        "tn": 602661,
+        "fp": 87,
+        "fn": 817,
+        "tp": 2935,
+        "fpr": 0.000144,
+        "fnr": 0.217751
+      },
+      "dev_bench_metrics_cal_f1_opt": {
+        "threshold": 0.439306,
+        "precision": 0.9712,
+        "recall": 0.7822,
+        "f1": 0.8665,
+        "pr_auc": 0.9774,
+        "roc_auc": 0.9999,
+        "brier_score": 0.001206,
+        "ece_10bin": 0.001548,
+        "tn": 602661,
+        "fp": 87,
+        "fn": 817,
+        "tp": 2935,
+        "fpr": 0.000144,
+        "fnr": 0.217751
+      },
+      "single_tx_latency_ms": {
+        "p50_ms": 2.97,
+        "p95_ms": 5.4,
+        "p99_ms": 7.067
+      },
+      "shap_top_features": [
+        {
+          "feature": "amount_to_balance_ratio",
+          "mean_abs_shap": 5.801301327073574,
+          "rank": 1
+        },
+        {
+          "feature": "amount",
+          "mean_abs_shap": 1.3575334685755893,
+          "rank": 2
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "mean_abs_shap": 1.0943094129796838,
+          "rank": 3
+        },
+        {
+          "feature": "type_PAYMENT",
+          "mean_abs_shap": 0.9505705248504878,
+          "rank": 4
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "mean_abs_shap": 0.8915301395903458,
+          "rank": 5
+        },
+        {
+          "feature": "hour_sin",
+          "mean_abs_shap": 0.8574724143741652,
+          "rank": 6
+        },
+        {
+          "feature": "type_CASH_IN",
+          "mean_abs_shap": 0.5426736495308578,
+          "rank": 7
+        },
+        {
+          "feature": "hour_cos",
+          "mean_abs_shap": 0.4411007700950373,
+          "rank": 8
+        },
+        {
+          "feature": "type_TRANSFER",
+          "mean_abs_shap": 0.40751060077864676,
+          "rank": 9
+        },
+        {
+          "feature": "type_DEBIT",
+          "mean_abs_shap": 0.008634058275341522,
+          "rank": 10
+        }
+      ],
+      "saved_files": {
+        "model_path": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\models\\temporal_robustness\\cyclical_time\\xgboost.joblib",
+        "shap_csv": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\cyclical_time\\shap_global_importance.csv",
+        "shap_bar": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\cyclical_time\\shap_bar.png",
+        "shap_beeswarm": "C:\\Users\\ROHAN\\Desktop\\PAYSENTINEL\\ml\\reports\\temporal_robustness\\cyclical_time\\shap_beeswarm.png"
+      },
+      "benchmark_caveat": "Steps 400\u2013743 are a previously consumed development benchmark, NOT an untouched final test."
+    }
+  }
+}
