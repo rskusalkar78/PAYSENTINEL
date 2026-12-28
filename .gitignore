@@ -19,3 +19,16 @@ ml/models/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Build and cache files
+frontend/.vite/
+frontend/coverage/
