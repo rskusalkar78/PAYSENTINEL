@@ -47,6 +47,13 @@ class Settings(BaseSettings):
     # CORS origins for future React frontend integration (comma-separated in env)
     cors_origins: str = "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173"
 
+    # PostgreSQL database configuration (never hardcode real credentials; override via .env)
+    database_url: str | None = Field(default=None)
+    db_echo: bool = False
+    db_pool_size: int = Field(default=5, ge=1, le=20)
+    db_max_overflow: int = Field(default=10, ge=0, le=30)
+    db_connect_timeout: int = Field(default=5, ge=1, le=30)
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

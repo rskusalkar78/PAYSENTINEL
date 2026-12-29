@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from enum import Enum
 from typing import Any
 
@@ -117,6 +118,8 @@ class PredictionResponse(BaseModel):
         "Do not treat as a guaranteed probability of fraud or production decision."
     )
     explanation: PredictionExplanation | None = None
+    transaction_id: int | None = None
+    persisted: bool = False
 
 
 class BatchPredictionRequest(BaseModel):
@@ -125,11 +128,20 @@ class BatchPredictionRequest(BaseModel):
     transactions: list[TransactionRequest] = Field(..., min_length=1)
 
 
+class BatchFailureDetail(BaseModel):
+    """Reports an individual record failure during batch persistence without blocking the batch."""
+
+    index: int
+    reason: str
+
+
 class BatchPredictionResponse(BaseModel):
     """Response schema for batch transaction scoring."""
 
     count: int
     flagged_count: int
+    persisted_count: int = 0
+    persistence_failures: list[BatchFailureDetail] = Field(default_factory=list)
     threshold_used: float
     model_version: str
     calibration_method: str = "platt"
@@ -137,14 +149,74 @@ class BatchPredictionResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
-    """Service liveness and model readiness status."""
+    """Service liveness and model/database readiness status."""
 
     status: str
     app_name: str
     app_version: str
     model_loaded: bool
+    database_connected: bool = False
     model_version: str
     environment: str
+
+
+class TransactionRecordResponse(BaseModel):
+    """Persisted transaction record returned by GET /api/v1/transactions."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    transaction_type: str
+    amount: float
+    oldbalance_org: float
+    transaction_hour: int
+    calibrated_risk_score: float
+    raw_model_score: float
+    prediction_classification: str
+    threshold_used: float
+    model_version: str
+    source: str
+    created_at: datetime
+
+
+class PaginatedTransactionsResponse(BaseModel):
+    items: list[TransactionRecordResponse]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+
+
+class FraudAlertResponse(BaseModel):
+    """Persisted fraud alert returned by GET /api/v1/alerts."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    alert_id: int
+    transaction_id: int
+    risk_score: float
+    alert_status: str
+    created_at: datetime
+
+
+class PaginatedAlertsResponse(BaseModel):
+    items: list[FraudAlertResponse]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+
+
+class DashboardStatsResponse(BaseModel):
+    """Aggregate KPIs computed directly from persisted database records."""
+
+    total_transactions: int
+    high_risk_count: int
+    low_risk_count: int
+    flagged_rate_pct: float
+    open_alerts: int
+    average_risk_score: float
+    transactions_by_type: dict[str, int]
 
 
 class ModelInfoResponse(BaseModel):

@@ -14,6 +14,7 @@ from backend.app.api.v1.endpoints import router as v1_router
 from backend.app.core.config import get_settings
 from backend.app.core.exceptions import register_exception_handlers
 from backend.app.core.logging import configure_logging
+from backend.app.database.session import db_manager
 from backend.app.ml.model_loader import load_model_bundle
 from backend.app.schemas.transaction import HealthResponse
 from backend.app.services.prediction_service import PredictionService
@@ -28,6 +29,7 @@ def create_app(load_models: bool = True) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        db_manager.configure(settings)
         if load_models:
             bundle = load_model_bundle(settings)
             app.state.prediction_service = PredictionService(bundle=bundle, settings=settings)
@@ -35,6 +37,7 @@ def create_app(load_models: bool = True) -> FastAPI:
             app.state.prediction_service = None
         yield
         app.state.prediction_service = None
+        db_manager.dispose()
 
     app = FastAPI(
         title=settings.app_name,
@@ -85,6 +88,7 @@ def create_app(load_models: bool = True) -> FastAPI:
             app_name=settings.app_name,
             app_version=settings.app_version,
             model_loaded=service is not None,
+            database_connected=db_manager.check_connection(),
             model_version=settings.model_version,
             environment=settings.environment,
         )

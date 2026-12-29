@@ -38,6 +38,16 @@ class InferenceError(PaySentinelError):
     error_code = "INFERENCE_ERROR"
 
 
+class DatabaseUnavailableError(PaySentinelError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    error_code = "DATABASE_UNAVAILABLE"
+
+
+class RecordNotFoundError(PaySentinelError):
+    status_code = status.HTTP_404_NOT_FOUND
+    error_code = "RECORD_NOT_FOUND"
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach centralized JSON exception handlers to the FastAPI application."""
 
