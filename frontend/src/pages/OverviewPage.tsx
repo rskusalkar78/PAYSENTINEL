@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -9,6 +10,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { usePaySentinel } from "@/hooks/usePaySentinel";
+import { paysentinelApi } from "@/services/api";
+import type { DashboardStatsResponse } from "@/types/api";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { RiskDistributionChart } from "@/components/charts/RiskDistributionChart";
 import {
@@ -23,10 +26,25 @@ import { Button } from "@/components/ui/button";
 import { formatCurrency, formatScore } from "@/utils/format";
 
 export function OverviewPage() {
-  const { history, modelInfo, backendOnline, backendError } = usePaySentinel();
+  const { history, modelInfo, health, backendOnline, backendError } = usePaySentinel();
+  const [dbStats, setDbStats] = useState<DashboardStatsResponse | null>(null);
 
-  const totalScored = history.length;
-  const flaggedCount = history.filter((h) => h.response.is_flagged).length;
+  useEffect(() => {
+    if (!health?.database_connected) {
+      setDbStats(null);
+      return;
+    }
+    void paysentinelApi
+      .getDashboardStats()
+      .then(setDbStats)
+      .catch(() => setDbStats(null));
+  }, [health?.database_connected, history.length]);
+
+  const totalScored = dbStats ? dbStats.total_transactions : history.length;
+  const flaggedCount = dbStats
+    ? dbStats.high_risk_count
+    : history.filter((h) => h.response.is_flagged).length;
+  const statsSourceLabel = dbStats ? "PostgreSQL database" : "Session fallback (DB offline)";
   const devMetrics = modelInfo?.metrics_summary?.dev_bench_400_743_cal_f1_opt;
 
   return (
@@ -62,18 +80,20 @@ export function OverviewPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Session Transactions Scored"
+          title="Transactions Scored"
           value={String(totalScored)}
-          subtitle="Live API calls only (no fabricated data)"
+          subtitle={statsSourceLabel}
           icon={Activity}
           tone="info"
         />
         <StatCard
-          title="High-Risk Flags (Session)"
+          title="High-Risk Flags"
           value={String(flaggedCount)}
           subtitle={
-            totalScored > 0
-              ? `${((flaggedCount / totalScored) * 100).toFixed(1)}% flagged rate`
+            dbStats
+              ? `${dbStats.flagged_rate_pct.toFixed(1)}% rate · ${dbStats.open_alerts} open alerts`
+              : totalScored > 0
+              ? `${((flaggedCount / totalScored) * 100).toFixed(1)}% flagged (session)`
               : "Submit transactions to populate"
           }
           icon={ShieldAlert}
