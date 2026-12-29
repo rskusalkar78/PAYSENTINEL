@@ -2,9 +2,13 @@ import axios, { AxiosError } from "axios";
 import type {
   BatchPredictionRequest,
   BatchPredictionResponse,
+  DashboardStatsResponse,
   HealthResponse,
   ModelInfoResponse,
+  PaginatedAlertsResponse,
+  PaginatedTransactionsResponse,
   PredictionResponse,
+  TransactionRecord,
   TransactionRequest,
 } from "@/types/api";
 
@@ -100,6 +104,47 @@ export const paysentinelApi = {
     const { data } = await apiClient.post<BatchPredictionResponse>(
       "/api/v1/predict/batch",
       payload
+    );
+    return data;
+  },
+
+  async getTransactions(params: {
+    page?: number;
+    page_size?: number;
+    transaction_type?: string;
+    classification?: string;
+    start_date?: string;
+    end_date?: string;
+  }): Promise<PaginatedTransactionsResponse> {
+    const { data } = await apiClient.get<PaginatedTransactionsResponse>(
+      "/api/v1/transactions",
+      { params }
+    );
+    return data;
+  },
+
+  async getTransactionById(id: number): Promise<TransactionRecord> {
+    const { data } = await apiClient.get<TransactionRecord>(
+      `/api/v1/transactions/${id}`
+    );
+    return data;
+  },
+
+  async getAlerts(params: {
+    page?: number;
+    page_size?: number;
+    alert_status?: string;
+  }): Promise<PaginatedAlertsResponse> {
+    const { data } = await apiClient.get<PaginatedAlertsResponse>(
+      "/api/v1/alerts",
+      { params }
+    );
+    return data;
+  },
+
+  async getDashboardStats(): Promise<DashboardStatsResponse> {
+    const { data } = await apiClient.get<DashboardStatsResponse>(
+      "/api/v1/dashboard/stats"
     );
     return data;
   },

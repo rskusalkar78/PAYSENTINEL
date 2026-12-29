@@ -43,6 +43,13 @@ export interface PredictionResponse {
   calibration_method: string;
   disclaimer: string;
   explanation?: PredictionExplanation | null;
+  transaction_id?: number | null;
+  persisted?: boolean;
+}
+
+export interface BatchFailureDetail {
+  index: number;
+  reason: string;
 }
 
 export interface BatchPredictionRequest {
@@ -52,6 +59,8 @@ export interface BatchPredictionRequest {
 export interface BatchPredictionResponse {
   count: number;
   flagged_count: number;
+  persisted_count?: number;
+  persistence_failures?: BatchFailureDetail[];
   threshold_used: number;
   model_version: string;
   calibration_method: string;
@@ -63,8 +72,58 @@ export interface HealthResponse {
   app_name: string;
   app_version: string;
   model_loaded: boolean;
+  database_connected: boolean;
   model_version: string;
   environment: string;
+}
+
+export interface TransactionRecord {
+  id: number;
+  transaction_type: string;
+  amount: number;
+  oldbalance_org: number;
+  transaction_hour: number;
+  calibrated_risk_score: number;
+  raw_model_score: number;
+  prediction_classification: string;
+  threshold_used: number;
+  model_version: string;
+  source: string;
+  created_at: string;
+}
+
+export interface PaginatedTransactionsResponse {
+  items: TransactionRecord[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+}
+
+export interface FraudAlertRecord {
+  alert_id: number;
+  transaction_id: number;
+  risk_score: number;
+  alert_status: string;
+  created_at: string;
+}
+
+export interface PaginatedAlertsResponse {
+  items: FraudAlertRecord[];
+  total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+}
+
+export interface DashboardStatsResponse {
+  total_transactions: number;
+  high_risk_count: number;
+  low_risk_count: number;
+  flagged_rate_pct: number;
+  open_alerts: number;
+  average_risk_score: number;
+  transactions_by_type: Record<string, number>;
 }
 
 export interface ModelInfoResponse {
