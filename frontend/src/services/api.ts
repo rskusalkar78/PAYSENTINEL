@@ -4,18 +4,43 @@ import type {
   BatchPredictionResponse,
   DashboardStatsResponse,
   HealthResponse,
+  LoginRequest,
   ModelInfoResponse,
   PaginatedAlertsResponse,
   PaginatedTransactionsResponse,
   PredictionResponse,
+  RegisterRequest,
+  TokenResponse,
   TransactionRecord,
   TransactionRequest,
+  UserProfile,
 } from "@/types/api";
 
 export const DEFAULT_API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 const API_URL_STORAGE_KEY = "paysentinel_api_base_url";
+const TOKEN_STORAGE_KEY = "paysentinel_access_token";
+
+export function getStoredAccessToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredAccessToken(token: string | null): void {
+  try {
+    if (token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export function getStoredApiBaseUrl(): string {
   try {
@@ -43,8 +68,25 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   config.baseURL = getStoredApiBaseUrl();
+  const token = getStoredAccessToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      const url = error.config?.url || "";
+      if (!url.includes("/auth/login") && !url.includes("/auth/register")) {
+        setStoredAccessToken(null);
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export function extractApiError(error: unknown): string {
   if (axios.isAxiosError(error)) {
@@ -145,6 +187,34 @@ export const paysentinelApi = {
   async getDashboardStats(): Promise<DashboardStatsResponse> {
     const { data } = await apiClient.get<DashboardStatsResponse>(
       "/api/v1/dashboard/stats"
+    );
+    return data;
+  },
+
+  async register(payload: RegisterRequest): Promise<UserProfile> {
+    const { data } = await apiClient.post<UserProfile>(
+      "/api/v1/auth/register",
+      payload
+    );
+    return data;
+  },
+
+  async login(payload: LoginRequest): Promise<TokenResponse> {
+    const { data } = await apiClient.post<TokenResponse>(
+      "/api/v1/auth/login",
+      payload
+    );
+    return data;
+  },
+
+  async getMe(): Promise<UserProfile> {
+    const { data } = await apiClient.get<UserProfile>("/api/v1/auth/me");
+    return data;
+  },
+
+  async logout(): Promise<{ message: string }> {
+    const { data } = await apiClient.post<{ message: string }>(
+      "/api/v1/auth/logout"
     );
     return data;
   },
