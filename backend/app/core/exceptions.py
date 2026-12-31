@@ -48,6 +48,31 @@ class RecordNotFoundError(PaySentinelError):
     error_code = "RECORD_NOT_FOUND"
 
 
+class UnauthorizedError(PaySentinelError):
+    status_code = status.HTTP_401_UNAUTHORIZED
+    error_code = "UNAUTHORIZED"
+
+
+class ForbiddenError(PaySentinelError):
+    status_code = status.HTTP_403_FORBIDDEN
+    error_code = "FORBIDDEN"
+
+
+class ConflictError(PaySentinelError):
+    status_code = status.HTTP_409_CONFLICT
+    error_code = "CONFLICT"
+
+
+class RateLimitError(PaySentinelError):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+    error_code = "TOO_MANY_REQUESTS"
+
+
+class SecurityConfigError(PaySentinelError):
+    status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
+    error_code = "SECURITY_CONFIG_ERROR"
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach centralized JSON exception handlers to the FastAPI application."""
 

@@ -6,9 +6,11 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
+from backend.app.api.dependencies import get_current_user
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.exceptions import FeatureContractError
 from backend.app.main import create_app
+from backend.app.models.user import User
 from backend.app.ml.features import (
     EXACT_FEATURE_ORDER,
     SCALED_FEATURES,
@@ -70,6 +72,14 @@ def _make_mock_client(scores: list[float] | None = None) -> TestClient:
         model_version=settings.model_version,
     )
     app.state.prediction_service = PredictionService(bundle=bundle, settings=settings)
+    app.dependency_overrides[get_current_user] = lambda: User(
+        id=1,
+        email="analyst@test.local",
+        full_name="Test Analyst",
+        hashed_password="not-used-in-mock",
+        role="FRAUD_ANALYST",
+        is_active=True,
+    )
     return TestClient(app)
 
 

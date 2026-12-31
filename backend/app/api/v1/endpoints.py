@@ -10,10 +10,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from backend.app.api.dependencies import get_db, get_optional_db, get_prediction_service
+from backend.app.api.dependencies import get_db, get_optional_db, get_prediction_service, require_roles
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.exceptions import DatabaseUnavailableError, RecordNotFoundError
+from backend.app.models.user import User
 from backend.app.repositories.transaction_repository import TransactionRepository
+from backend.app.schemas.auth import UserRole
 from backend.app.schemas.transaction import (
     BatchFailureDetail,
     BatchPredictionRequest,
@@ -31,7 +33,11 @@ from backend.app.schemas.transaction import (
 from backend.app.services.prediction_service import PredictionService
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api/v1", tags=["Fraud Detection v1"])
+router = APIRouter(
+    prefix="/api/v1",
+    tags=["Fraud Detection v1"],
+    dependencies=[Depends(require_roles(UserRole.FRAUD_ANALYST, UserRole.ADMIN))],
+)
 
 
 @router.get(

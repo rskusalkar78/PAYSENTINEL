@@ -18,13 +18,14 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from backend.app.api.dependencies import get_db, get_optional_db
+from backend.app.api.dependencies import get_current_user, get_db, get_optional_db
 from backend.app.core.config import get_settings
 from backend.app.database.session import Base
 from backend.app.main import create_app
 from backend.app.ml.features import EXACT_FEATURE_ORDER, SCALED_FEATURES
 from backend.app.ml.model_loader import FraudModelBundle
 from backend.app.models.transaction import FraudAlert, Transaction
+from backend.app.models.user import User
 from backend.app.repositories.transaction_repository import TransactionRepository
 from backend.app.services.prediction_service import PredictionService
 
@@ -90,6 +91,14 @@ def _make_client_with_db(factory, scores: list[float] | None = None) -> TestClie
 
     app.dependency_overrides[get_db] = _override_db
     app.dependency_overrides[get_optional_db] = _override_db
+    app.dependency_overrides[get_current_user] = lambda: User(
+        id=1,
+        email="analyst@test.local",
+        full_name="Test Analyst",
+        hashed_password="not-used-in-mock",
+        role="FRAUD_ANALYST",
+        is_active=True,
+    )
     return TestClient(app)
 
 
@@ -174,6 +183,14 @@ def test_transaction_not_found_returns_404(test_session_factory) -> None:
 
 def test_missing_database_returns_503() -> None:
     app = create_app(load_models=False)
+    app.dependency_overrides[get_current_user] = lambda: User(
+        id=1,
+        email="analyst@test.local",
+        full_name="Test Analyst",
+        hashed_password="not-used-in-mock",
+        role="FRAUD_ANALYST",
+        is_active=True,
+    )
     client = TestClient(app)
     resp = client.get("/api/v1/transactions")
     assert resp.status_code == 503

@@ -2,6 +2,9 @@ fastapi
 uvicorn
 pydantic
 pydantic-settings
+PyJWT
+email-validator
+argon2-cffi
 sqlalchemy>=2.0
 alembic
 psycopg[binary]>=3.1

@@ -54,6 +54,13 @@ class Settings(BaseSettings):
     db_max_overflow: int = Field(default=10, ge=0, le=30)
     db_connect_timeout: int = Field(default=5, ge=1, le=30)
 
+    # JWT Authentication & Security (MUST be set via environment variable / backend/.env)
+    jwt_secret_key: str | None = Field(default=None)
+    jwt_algorithm: str = "HS256"
+    jwt_access_token_expire_minutes: int = Field(default=30, ge=1, le=1440)
+    login_rate_limit_attempts: int = Field(default=5, ge=1, le=100)
+    login_rate_limit_window_seconds: int = Field(default=60, ge=10, le=3600)
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
