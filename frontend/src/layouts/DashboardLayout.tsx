@@ -6,6 +6,7 @@ import {
   BrainCircuit,
   FileSpreadsheet,
   LayoutDashboard,
+  LogOut,
   Menu,
   RefreshCw,
   Settings,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import { usePaySentinel } from "@/hooks/usePaySentinel";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/utils/format";
@@ -29,6 +31,7 @@ const NAV_ITEMS = [
 
 export function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user, logout } = useAuth();
   const { backendOnline, isCheckingBackend, refreshBackendStatus, modelInfo } =
     usePaySentinel();
 
@@ -130,6 +133,14 @@ export function DashboardLayout() {
           </div>
 
           <div className="flex items-center gap-3">
+            {user && (
+              <div className="hidden items-center gap-2 sm:flex">
+                <span className="text-xs text-[#9ca3af]">{user.email}</span>
+                <Badge variant={user.role === "ADMIN" ? "info" : "default"}>
+                  {user.role}
+                </Badge>
+              </div>
+            )}
             <Badge variant={backendOnline ? "safe" : "danger"}>
               <span
                 className={cn(
@@ -153,6 +164,14 @@ export function DashboardLayout() {
               <RefreshCw
                 className={cn("h-4 w-4", isCheckingBackend && "animate-spin")}
               />
+            </button>
+            <button
+              onClick={() => void logout()}
+              className="rounded-lg border border-[#1f2937] bg-[#111827] p-2 text-[#9ca3af] transition-colors hover:border-red-500/40 hover:text-red-400 cursor-pointer"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         </header>

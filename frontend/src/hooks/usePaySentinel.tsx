@@ -5,6 +5,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import {
   extractApiError,
   getStoredApiBaseUrl,
@@ -44,6 +45,7 @@ export function PaySentinelProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { isAuthenticated } = useAuth();
   const [apiBaseUrl, setApiBaseUrl] = useState<string>(getStoredApiBaseUrl());
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [modelInfo, setModelInfo] = useState<ModelInfoResponse | null>(null);
@@ -57,12 +59,14 @@ export function PaySentinelProvider({
     setIsCheckingBackend(true);
     setBackendError(null);
     try {
-      const [healthRes, modelRes] = await Promise.all([
-        paysentinelApi.getHealth(),
-        paysentinelApi.getModelInfo(),
-      ]);
+      const healthRes = await paysentinelApi.getHealth();
       setHealth(healthRes);
-      setModelInfo(modelRes);
+      if (isAuthenticated) {
+        const modelRes = await paysentinelApi.getModelInfo();
+        setModelInfo(modelRes);
+      } else {
+        setModelInfo(null);
+      }
     } catch (err) {
       setHealth(null);
       setModelInfo(null);
@@ -70,7 +74,7 @@ export function PaySentinelProvider({
     } finally {
       setIsCheckingBackend(false);
     }
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     void refreshBackendStatus();
